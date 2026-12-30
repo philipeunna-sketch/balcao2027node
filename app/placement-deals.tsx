@@ -1,0 +1,10 @@
+import {DEAL_PLACEHOLDER,dealDestination,formatDealPrice,type Deal} from "../lib/deals";
+import DealImage from "./achadinhos/deal-image";
+import DealCountdown from "./achadinhos/deal-countdown";
+import {hasDisplayedDealPrice} from "./achadinhos/deal-display";
+import PlacementDealLink from "./placement-deal-link";
+import "./placement-deals.css";
+export default function PlacementDeals({deals,placement}:{deals:Deal[];placement:"category"|"detail"}){
+ const items=deals.slice(0,6);if(!items.length)return null;
+ return <section className={`placement-deals placement-deals-${placement}`} aria-label="Achadinhos Balcão — Ofertas relacionadas"><header><h2>{placement==="category"?"Ofertas Balcão":"Achadinhos Balcão"}</h2><a href="/promocoes">Ver todas as ofertas ›</a></header><div className="placement-deals-grid">{items.map(deal=>{const dest=dealDestination(deal),demo=Boolean(deal.isDemo),fresh=hasDisplayedDealPrice(deal);return <PlacementDealLink key={deal.id} id={deal.id} demo={demo} href={dest.href} external={dest.external} affiliate={dest.affiliate} label={`${deal.title} — Ver oferta${demo?" (exemplo demonstrativo)":""}${dest.external?" (abre em nova aba)":""}`}><div className="placement-deal-photo"><DealImage src={deal.imageUrl||DEAL_PLACEHOLDER} alt={deal.title}/></div><div className="placement-deal-copy"><small>{deal.merchant}</small><h3>{deal.title}</h3>{demo?<small className="placement-deal-demo">Exemplo demonstrativo</small>:null}{fresh?<strong>{formatDealPrice(deal.priceCents!)}</strong>:<small>Consulte o preço na loja</small>}<DealCountdown until={deal.highlightUntil} enabled={deal.countdownEnabled} demo={demo} compact/><span className="placement-deal-cta">Ver oferta ›</span></div></PlacementDealLink>;})}</div><p className="placement-deal-disclosure">Publicidade e ofertas de parceiros. Confirme preços e disponibilidade na loja; alguns links podem gerar comissão para o Balcão.{items.some(deal=>Boolean(deal.isDemo))?" Itens demonstrativos não representam ofertas verificadas.":""}</p></section>;
+}

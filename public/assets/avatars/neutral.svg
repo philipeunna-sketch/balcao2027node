@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Avatar neutro">
+ <rect width="256" height="256" fill="#f6f7f9"/>
+ <circle cx="128" cy="128" r="112" fill="#fce8e9"/>
+ <circle cx="128" cy="94" r="45" fill="#a61c26"/>
+ <path d="M42 214c3-45 38-76 86-76s83 31 86 76c-22 20-53 30-86 30s-64-10-86-30Z" fill="#d71920"/>
+ <path d="M109 149h38l-19 27z" fill="#fff" opacity=".9"/>
+</svg>

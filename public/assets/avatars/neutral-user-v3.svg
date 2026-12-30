@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Avatar neutro sem rosto</title>
+  <rect width="256" height="256" rx="128" fill="#ECECEC"/>
+  <defs><clipPath id="frame"><circle cx="128" cy="128" r="128"/></clipPath></defs>
+  <g clip-path="url(#frame)">
+    <path fill="#494949" d="M34 256v-18c0-34 20-54 49-64l24-9h42l24 9c29 10 49 30 49 64v18Z"/>
+    <path fill="#BDBDBD" d="M108 139h40v29c0 9-8 19-20 19s-20-10-20-19Z"/>
+    <path fill="#D4D4D4" d="M76 94c0-36 22-59 52-59s52 23 52 59v23c0 23-11 39-26 51-9 7-17 10-26 10s-17-3-26-10c-15-12-26-28-26-51Z"/>
+    <path fill="#D4D4D4" d="M79 103c-17-5-20 5-17 16 2 8 9 13 17 12m98-28c17-5 20 5 17 16-2 8-9 13-17 12"/>
+    <path fill="#303030" d="M72 100c-4-14-5-31 3-46C88 30 110 20 137 22c31 2 52 24 55 48 1 13-2 24-8 35l-7 13-2-22c-1-12-5-21-13-28-13 12-28 17-46 17-12 0-20-2-30-1-5 8-7 18-7 33Z"/>
+    <path fill="#393939" d="M34 256v-18c0-25 11-43 30-55l31-13c8 14 19 20 33 20s25-6 33-20l31 13c19 12 30 30 30 55v18Z"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+.au-user-history{display:grid;gap:16px;min-width:0}
+.au-history-form-card form{display:grid;gap:8px}.au-history-form-card label{font-size:13px;font-weight:750;color:#344054}
+.au-history-form-card textarea{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;font:inherit;color:#243043;border:1px solid #d3d9e2;border-radius:4px;background:white;padding:11px}
+.au-history-form-card textarea:focus{outline:2px solid #d7192040;border-color:#d71920}
+.au-history-form-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.au-history-form-footer small{font-size:12px;color:#667085}
+.au-history-form-footer button:disabled{opacity:.55;cursor:not-allowed}
+.au-history-timeline{list-style:none;padding:0;margin:18px 0;display:grid;gap:15px;position:relative}
+.au-history-timeline:before{content:"";position:absolute;left:7px;top:10px;bottom:14px;width:1px;background:#d9dfe8}
+.au-history-event{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;align-items:start;position:relative}
+.au-history-dot{position:relative;background:#d71920;width:11px;height:11px;border:2px solid white;box-shadow:0 0 0 1px #d7192050;border-radius:50%;margin:15px 0 0 2px}
+.au-history-event article{background:#fff;border:1px solid #e2e6ec;border-radius:4px;padding:12px 14px;min-width:0}
+.au-history-event article header,.au-history-event article footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.au-history-event article header strong{font-size:14px;color:#243043}
+.au-history-event time,.au-history-event small{font-size:12px;color:#667085}
+.au-history-event p{white-space:pre-wrap;overflow-wrap:anywhere;color:#344054;margin:8px 0;font-size:14px;line-height:1.55}
+.au-history-source{font-size:11px;background:#eaf5ee;color:#216a42;border-radius:3px;padding:4px 7px;font-weight:650}
+.au-history-source.derived{background:#f0f2f5;color:#576477}
+.au-history-list .au-pagination{margin-top:15px}
+@media(max-width:600px){.au-history-form-footer button{width:100%}.au-history-event article{padding:10px}.au-history-event article header{align-items:flex-start}}

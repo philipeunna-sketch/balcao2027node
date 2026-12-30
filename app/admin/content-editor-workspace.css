@@ -1,0 +1,40 @@
+/* Scoped dedicated content editors; consistent spacing and controls with Banners Pro. */
+.cew-page,.cew-list{min-width:0;color:#101828;font-family:var(--font-primary,Inter,system-ui,sans-serif)}
+.cew-page .cew-header,.cew-list .cew-header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 20px}
+.cew-header h1{margin:8px 0 4px;font-size:clamp(24px,2.6vw,30px);font-weight:750;line-height:1.2;letter-spacing:-.025em;color:#101828}
+.cew-header p,.cew-card header p{margin:0;color:#667085;font-size:14px;line-height:1.5}
+.cew-back{padding:0;border:0;color:#667085;background:transparent;font-size:14px;font-weight:650;text-align:left;cursor:pointer}
+.cew-back:hover{color:var(--ds-brand,#d71920)}
+.cew-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0}
+.cew-actions .primary-button,.cew-actions .soft-button{min-height:43px;padding:10px 17px;border-radius:5px;font-size:14px}
+.cew-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:18px;align-items:start}
+.cew-column,.cew-card-stack{display:grid;gap:18px;min-width:0}
+.cew-page .cew-card,.cew-list .cew-card{display:grid;align-content:start;gap:16px;min-width:0;padding:20px;background:#fff;border:1px solid #e4e7ec;border-radius:5px;box-shadow:0 1px 2px #10182808}
+.cew-card header{display:grid;gap:4px;margin:0;padding-bottom:12px;border-bottom:1px solid #f0f1f4}
+.cew-card header h2{margin:0;font-size:17px;line-height:1.35;color:#182230;font-weight:720}
+.cew-page .cew-field,.cew-list .cew-field{display:block;min-width:0;color:#344054;font-size:14px;font-weight:650;line-height:1.4}
+.cew-page .cew-field>input,.cew-page .cew-field>select,.cew-page .cew-field>textarea,.cew-list .cew-field>input{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:43px;padding:10px 12px;margin:7px 0 0;background:#fff;border:1px solid #d0d5dd;border-radius:4px;color:#101828;font:400 14px/1.4 var(--font-primary,Inter,system-ui,sans-serif)}
+.cew-field>textarea{resize:vertical}
+.cew-page .cew-field>input:focus,.cew-page .cew-field>select:focus,.cew-page .cew-field>textarea:focus,.cew-list .cew-field>input:focus{outline:2px solid #d71920;outline-offset:1px}
+.cew-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cew-hint{margin:0;font-size:13px;color:#667085;line-height:1.5;overflow-wrap:anywhere}
+.cew-footer{grid-column:1/-1;display:flex;justify-content:flex-end;gap:12px;align-items:center;padding:16px 20px;background:#fff;border:1px solid #e4e7ec;border-radius:5px}
+.cew-footer>.cew-actions{margin-left:auto}
+.cew-status{padding:12px 16px;background:#f9fafb;border:1px solid #e4e7ec;border-radius:5px;color:#344054;font-size:14px;margin:0 0 16px;overflow-wrap:anywhere}
+.cew-summary dl{margin:0;display:grid;gap:12px}.cew-summary dt{font-size:12px;color:#667085}.cew-summary dd{margin:4px 0 0;color:#182230;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.cew-rows{display:grid;gap:0;border:1px solid #e4e7ec;border-radius:5px;background:#fff}
+.cew-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(110px,.6fr) auto;gap:16px;padding:16px 20px;align-items:center}
+.cew-row+.cew-row{border-top:1px solid #e4e7ec}
+.cew-row strong,.cew-row small{display:block;overflow-wrap:anywhere}.cew-row small{margin-top:5px;color:#667085;font-size:12px}
+.cew-row-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.cew-row a{color:var(--ds-brand,#d71920);font-size:13px;font-weight:650}
+.cew-pill{display:inline-flex;align-items:center;justify-content:flex-start;font-size:12px;font-weight:650;color:#344054;background:#f3f4f6;border-radius:5px;padding:6px 8px;width:max-content;max-width:100%;overflow-wrap:anywhere}
+.cew-pill--active{color:#067647;background:#ecfdf3}
+.cew-check{display:flex;align-items:flex-start;gap:8px;color:#344054;font-size:14px;font-weight:650}.cew-check input{accent-color:#d71920;margin:3px 0 0;width:16px;height:16px;flex:none}
+.cew-page .html-toolbar{margin-top:0;border:1px solid #e4e7ec;border-radius:5px}.cew-page .html-toolbar button{border-radius:4px;color:#344054}.cew-page .html-rich-editor{margin:0;padding:16px;border-radius:5px;overflow-wrap:anywhere}
+.cew-pixel{margin-bottom:20px}.cew-pixel-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.cew-pixel-controls button{min-height:43px}
+.cew-call-list .ai-call-history{margin-top:20px}
+.cew-call-list .ai-call-history article{border-radius:5px}.cew-call-list .ai-call-history article p{min-height:0}
+.cew-call-note{border-left:3px solid #d71920;color:#475467;padding:12px 16px;background:#fff6f6;border-radius:5px;font-size:13px;line-height:1.5;margin:0}
+@media(max-width:1050px){.cew-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cew-page .cew-header,.cew-list .cew-header{align-items:stretch;flex-direction:column;gap:12px}.cew-actions{justify-content:stretch;flex-shrink:1}.cew-actions>*{flex:1 1 auto}.cew-grid,.cew-pixel-controls,.cew-row{grid-template-columns:minmax(0,1fr)}.cew-page .cew-card,.cew-list .cew-card,.cew-row{padding:14px}.cew-row-actions{justify-content:flex-start}.cew-footer{flex-wrap:wrap;padding:14px}.cew-footer>.cew-actions{width:100%;margin:0}}

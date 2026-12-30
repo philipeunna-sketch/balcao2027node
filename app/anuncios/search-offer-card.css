@@ -1,0 +1,8 @@
+.search-offer-card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit}
+.search-offer-card .image-wrap img{object-fit:contain!important;background:#f8f8f8}
+.search-offer-card .card-copy{display:flex;flex-direction:column;flex:1;gap:7px}
+.search-offer-card .price-row strong{white-space:normal;overflow-wrap:anywhere}
+.search-offer-card .search-offer-cta{display:block;margin-top:auto;padding:7px 6px;border-radius:4px;background:#d71920;color:white;text-align:center;font-size:12px;font-weight:700}
+.search-offer-disclosure{color:#667085;font-size:10px}
+.search-offer-list img{object-fit:contain;background:#f8f8f8}
+.search-offer-list em{font-style:normal;color:#b51d24;font-weight:700}

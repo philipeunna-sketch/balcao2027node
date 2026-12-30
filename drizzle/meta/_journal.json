@@ -1,0 +1,433 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1785887334410,
+      "tag": "0000_mute_zodiak",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1785890690643,
+      "tag": "0001_rare_glorian",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1785896350211,
+      "tag": "0002_friendly_karma",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1785900382303,
+      "tag": "0003_fine_zodiak",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1785925645206,
+      "tag": "0004_clumsy_wrecking_crew",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1785967987053,
+      "tag": "0005_wonderful_yellow_claw",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1785968142040,
+      "tag": "0006_last_leper_queen",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1785971826108,
+      "tag": "0007_ancient_iron_fist",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1785974393111,
+      "tag": "0008_romantic_madame_masque",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1785988800000,
+      "tag": "0009_user_profile_admin_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1785994200000,
+      "tag": "0010_portal_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1786029227630,
+      "tag": "0011_robust_wolfpack",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1786030177728,
+      "tag": "0012_rich_unus",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1786030595651,
+      "tag": "0013_goofy_taskmaster",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1787000000000,
+      "tag": "0014_video_classifieds",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1787013608079,
+      "tag": "0015_cynical_beyonder",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1787013645117,
+      "tag": "0016_warm_gravity",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1787144908099,
+      "tag": "0017_motionless_sentinels",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1787147356180,
+      "tag": "0018_fuzzy_thunderbolts",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1787150376995,
+      "tag": "0019_clean_warbound",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1787160382401,
+      "tag": "0020_harsh_millenium_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1787161632127,
+      "tag": "0021_big_living_mummy",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1787703000240,
+      "tag": "0022_odd_magik",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1788100078279,
+      "tag": "0023_fantastic_victor_mancha",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1788102016664,
+      "tag": "0024_broad_beyonder",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1788204330072,
+      "tag": "0025_cute_rocket_raccoon",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1788387960089,
+      "tag": "0026_cooing_carlie_cooper",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1789491746210,
+      "tag": "0027_futuristic_gunslinger",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "6",
+      "when": 1790091301764,
+      "tag": "0028_classify_jazigos",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "6",
+      "when": 1790356100282,
+      "tag": "0029_steep_boomerang",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "6",
+      "when": 1791508255181,
+      "tag": "0030_sticky_diamondback",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "6",
+      "when": 1794411778815,
+      "tag": "0031_cool_ego",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "6",
+      "when": 1794411778816,
+      "tag": "0032_editable_videos_slug_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "6",
+      "when": 1794411778817,
+      "tag": "0033_repair_audited_slugs",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "6",
+      "when": 1795632771334,
+      "tag": "0034_broad_pet_avengers",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "6",
+      "when": 1796202588904,
+      "tag": "0035_normalize_secom_banner_tags",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "6",
+      "when": 1796216261292,
+      "tag": "0036_standard_space_desktop_tag",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "6",
+      "when": 1798564847825,
+      "tag": "0037_smiling_black_crow",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "6",
+      "when": 1798599043956,
+      "tag": "0038_advertiser_slugs",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "6",
+      "when": 1798601312240,
+      "tag": "0039_achadinhos_publisher",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "6",
+      "when": 1798602255382,
+      "tag": "0040_deal_highlight_deadlines",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "6",
+      "when": 1798603200000,
+      "tag": "0041_managed_banner_locations",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "6",
+      "when": 1798609280350,
+      "tag": "0042_advertiser_verifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "6",
+      "when": 1798616541528,
+      "tag": "0043_news_articles",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "6",
+      "when": 1798618421597,
+      "tag": "0044_deals_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "6",
+      "when": 1798619701830,
+      "tag": "0045_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "6",
+      "when": 1798620148678,
+      "tag": "0046_default_advertiser_avatars",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "6",
+      "when": 1798620738385,
+      "tag": "0047_video_click_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "6",
+      "when": 1798622021739,
+      "tag": "0048_store_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "6",
+      "when": 1798622021740,
+      "tag": "0049_demo_model_stores",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "6",
+      "when": 1798622923815,
+      "tag": "0050_store_offer_banner",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "6",
+      "when": 1798622923816,
+      "tag": "0051_user_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "6",
+      "when": 1798622923817,
+      "tag": "0052_store_purchase_mode",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "6",
+      "when": 1798622923818,
+      "tag": "0053_listing_click_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "6",
+      "when": 1798622923819,
+      "tag": "0054_branded_avatar_presets",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "6",
+      "when": 1798622923820,
+      "tag": "0055_signup_avatar_preset",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "6",
+      "when": 1798622923821,
+      "tag": "0056_social_auth",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "6",
+      "when": 1798622923822,
+      "tag": "0057_registration_whatsapp",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "6",
+      "when": 1798622923823,
+      "tag": "0058_illustrated_default_avatar",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "6",
+      "when": 1798622923824,
+      "tag": "0059_advertiser_last_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "6",
+      "when": 1798622923825,
+      "tag": "0060_admin_own_profile",
+      "breakpoints": true
+    }
+  ]
+}

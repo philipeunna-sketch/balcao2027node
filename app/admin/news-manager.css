@@ -1,0 +1,27 @@
+.news-manager-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.news-manager-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 10px}
+.news-manager-kpis article{display:grid;gap:9px;padding:18px 20px;background:#fff;border:1px solid #e2e5eb;border-radius:5px}
+.news-manager-kpis small{font-size:13px;color:#646d7b;font-weight:600}
+.news-manager-kpis strong{font-size:26px;line-height:1;color:#171c25}
+.news-manager-panel{margin-top:20px;padding:0;overflow:hidden}
+.news-manager-panel>header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:17px 18px;border-bottom:1px solid #e6e8ed}
+.news-manager-panel h2{margin:0}
+.news-manager-panel h2 small{font-size:13px;color:#667085}
+.news-manager-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;padding:14px 18px}
+.news-manager-filters label{font-size:12px;font-weight:650;display:grid;gap:6px}
+.news-manager-filters input,.news-manager-filters select{width:100%;min-width:0;padding:10px;border:1px solid #dce0e6;border-radius:4px;background:#fff;font-size:13px}
+.news-manager-table-wrap{overflow:auto}
+.news-manager-table{width:100%;min-width:850px;border-collapse:collapse}
+.news-manager-table th{color:#596374;background:#f8f9fb;text-align:left;font-size:12px;padding:12px 10px}
+.news-manager-table td{padding:12px 10px;border-bottom:1px solid #ebedf0;font-size:13px;vertical-align:middle}
+.news-manager-table td:nth-child(4),.news-manager-table td:nth-child(5){font-variant-numeric:tabular-nums;font-weight:700}
+.news-manager-table td:nth-child(2){min-width:235px;max-width:420px}
+.news-manager-table td img{width:70px;height:52px;object-fit:cover;border-radius:4px;background:#f3f4f6}
+.news-manager-table td strong,.news-manager-table td small{display:block;overflow-wrap:anywhere}
+.news-manager-table td small{color:#697382;margin-top:4px}
+.news-manager-row-actions{display:flex;gap:6px;flex-wrap:wrap;min-width:210px}
+.news-manager-row-actions .soft-button,.news-manager-row-actions button{min-height:34px;padding:7px 9px;font-size:12px}
+.news-remove{border:1px solid #f1c4c7;background:#fff5f5;color:#b31520;border-radius:4px;font-weight:700}
+.news-manager-pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:15px}
+.news-manager-empty{padding:20px;color:#697382}
+@media(max-width:760px){.news-manager-kpis,.news-manager-filters{grid-template-columns:1fr}.news-manager-kpis{gap:8px}.news-manager-kpis article{padding:12px}.news-manager-kpis strong{font-size:22px}}

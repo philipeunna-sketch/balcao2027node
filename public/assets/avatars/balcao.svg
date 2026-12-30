@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Jornal Balcão Anúncios">
+ <rect width="256" height="256" fill="#d71920"/>
+ <circle cx="128" cy="128" r="111" fill="#fff"/>
+ <path d="M79 50h66c31 0 46 15 46 36 0 15-8 24-20 29 17 5 25 17 25 34 0 25-18 40-50 40H79Zm34 29v23h26c11 0 17-4 17-12s-6-11-17-11Zm0 50v31h30c13 0 20-5 20-15 0-11-7-16-20-16Z" fill="#20232a" transform="translate(-8 -7) scale(.96)"/>
+ <rect x="48" y="185" width="160" height="34" fill="#d71920"/>
+ <text x="128" y="208" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="800" fill="#fff" letter-spacing="1">BALCÃO</text>
+</svg>

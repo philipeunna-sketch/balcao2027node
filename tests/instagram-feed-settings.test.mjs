@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import ts from "typescript";
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+const dataUrl=value=>"data:text/javascript;base64,"+Buffer.from(value).toString("base64");
+const source=readFileSync(new URL("../app/admin/instagram-feed-settings.tsx",import.meta.url),"utf8");
+const react=new URL("../node_modules/react/index.js",import.meta.url).href,jsx=new URL("../node_modules/react/jsx-runtime.js",import.meta.url).href;
+const icons=dataUrl("export const CheckCircle2=()=>null,ExternalLink=()=>null,FileKey=()=>null,RefreshCw=()=>null,Camera=()=>null,Trash2=()=>null;");
+const compiled=ts.transpileModule(source.replace('import "./instagram-feed-settings.css";','').replace('from "react"','from '+JSON.stringify(react)).replace('from "lucide-react"','from '+JSON.stringify(icons)),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText.replace('from "react/jsx-runtime"','from '+JSON.stringify(jsx));
+const {default:Settings,InstagramFeedForm,instagramActionBody,normalizeInstagramConfig,safeInstagramMessage}=await import(dataUrl(compiled));
+const config=normalizeInstagramConfig({configured:true,enabled:true,username:"balcao.ofertas",accountId:"123456789",encryptionReady:true,lastTestAt:"2026-12-30T12:00:00Z",lastSyncAt:"2026-12-30T13:00:00Z",postCount:6});
+const props={config,token:"",enabled:true,busy:"",notice:"",error:"",onToken(){},onEnabled(){},onSave(){},onTest(){},onSync(){},onRemove(){},onReload(){}};
+test("explicit actions submit only required fields: blank keeps saved token and sync/remove never include it",()=>{
+ const draft="mock-token-only-not-real";
+ assert.deepEqual(instagramActionBody("save",draft,true),{action:"save",enabled:true,accessToken:draft});
+ assert.deepEqual(instagramActionBody("save","   ",false),{action:"save",enabled:false});
+ assert.deepEqual(instagramActionBody("test",draft,true),{action:"test",accessToken:draft});
+ assert.deepEqual(instagramActionBody("test","",false),{action:"test"});
+ assert.deepEqual(instagramActionBody("sync",draft,true),{action:"sync"});
+ assert.deepEqual(instagramActionBody("remove",draft,true),{action:"remove",confirmation:"REMOVER"});
+ assert.match(source,/await request\(instagramActionBody/);
+ assert.match(source,/if\(action==="test"\)[\s\S]*const persisted=await request\(\)/);
+ assert.match(source,/setToken\(""\)/);
+ assert.doesNotMatch(source,/localStorage|sessionStorage|console\.(?:log|error)/);
+});
+test("normalizer and error text never return unexpected credentials",()=>{
+ const token="mock-token-only-not-real";
+ const state=normalizeInstagramConfig({...config,accessToken:token,lastError:"Erro com "+token+" access_token="+token},token);
+ assert.equal(Object.hasOwn(state,"accessToken"),false);
+ assert.doesNotMatch(JSON.stringify(state),/mock-token-only-not-real/);
+ assert.doesNotMatch(safeInstagramMessage("Bearer IGAAmocktoken123456789012345678901234",token),/IGAAmocktoken/);
+ assert.equal(normalizeInstagramConfig({configured:false,enabled:true,postCount:-1}).enabled,false);
+ assert.equal(normalizeInstagramConfig({postCount:-1}).postCount,null);
+});
+test("actual admin view shows official account, password, connection state, honest sync timestamps and Meta instructions",()=>{
+ const html=renderToStaticMarkup(createElement(InstagramFeedForm,props));
+ assert.match(html,/Instagram · Balcão Ofertas/);assert.match(html,/@balcao\.ofertas/);assert.match(html,/ID da conta: 123456789/);
+ assert.match(html,/type="password"/);assert.match(html,/deixe vazio para manter/);assert.match(html,/autoComplete="new-password"/i);
+ assert.match(html,/Salvar integração/);assert.match(html,/Testar conexão/);assert.match(html,/Sincronizar publicações/);assert.match(html,/Remover integração/);
+ assert.match(html,/15 minutos/);assert.match(html,/instagram_business_basic/);assert.match(html,/developers\.facebook\.com\/docs\/instagram-platform\/instagram-api-with-instagram-login/);assert.match(html,/Renove e substitua o token/);
+ assert.match(html,/Último teste/);assert.match(html,/Última sincronização/);assert.match(html,/Publicações armazenadas/);
+ assert.doesNotMatch(html,/value="mock-token/);
+});
+test("missing encryption and wrong account fail closed for saving/sync, initial state shows loading and no secret",()=>{
+ let html=renderToStaticMarkup(createElement(InstagramFeedForm,{...props,config:{...config,encryptionReady:false}}));
+ assert.match(html,/Configure a chave de criptografia/);assert.match(html,/type="submit"[^>]*disabled=""/);
+ html=renderToStaticMarkup(createElement(InstagramFeedForm,{...props,config:{...config,username:"other.account"}}));assert.match(html,/Conta diferente/);assert.match(html,/Informe um novo token/);assert.match(html,/type="submit"[^>]*disabled=""/);
+ const initial=renderToStaticMarkup(createElement(Settings));assert.match(initial,/Consultando/);assert.match(initial,/type="password"[^>]*disabled=""/);assert.doesNotMatch(initial,/Remover integração/);
+ assert.match(source,/window\.confirm\("Remover a credencial/);
+});

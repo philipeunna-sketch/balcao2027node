@@ -1,0 +1,29 @@
+/* Ordinary photo ads only. Preserve the type-specific video/store layouts. */
+.bx-ad--photo .bx-ad-side{min-width:0}
+.bx-ad--photo .bx-photo-sidebar-stack{display:grid;gap:16px;align-content:start;position:sticky;top:136px}
+.bx-ad--photo .bx-photo-sidebar-stack .bx-ad-contact{position:static}
+.bx-ad--photo .bx-photo-sidebar-stack .bx-ad-safety{padding:18px;gap:10px}
+.bx-ad--photo .bx-photo-sidebar-stack .bx-ad-safety ul{grid-template-columns:minmax(0,1fr);gap:8px}
+.bx-ad--photo .bx-photo-sidebar-stack .bx-ad-safety li{font-size:13px}
+.bx-ad--photo .bx-ad-photo-proposal-row{width:100%;min-width:0;margin:24px 0 16px}
+.bx-ad--photo .bx-ad-photo-proposal-row>.bx-ad-proposal{width:100%;max-width:none;border-top:3px solid var(--bx-brand);border-radius:4px;background:#fff;box-shadow:none}
+.bx-ad--photo .bx-ad-photo-proposal-row .bx-ad-proposal-foot .bx-btn{min-width:190px;background:var(--bx-brand);color:white}
+/* Keep the SSR description/specifications/proposal in the accessible DOM.
+   Chrome can skip expensive offscreen painting/layout without hiding content. */
+.bx-ad--photo .bx-ad-body>.bx-ad-card{content-visibility:auto;contain-intrinsic-size:auto 180px}
+.bx-ad--photo .bx-ad-photo-proposal-row{content-visibility:auto;contain-intrinsic-size:auto 340px}
+.bx-ad--photo .bx-reviews{content-visibility:auto;contain-intrinsic-size:auto 150px}
+.bx-detail-deferred-banner{min-height:2px;min-width:0}
+.bx-photo-related-deferred{min-height:2px;min-width:0}
+.bx-photo-related-placeholder{margin:16px 0;min-width:0}
+.bx-photo-related-skeleton{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.bx-photo-related-skeleton>span{min-height:180px;border-radius:5px;background:#f2f3f5}
+.bx-photo-related-offer-link{display:inline-block;color:var(--bx-brand);font-size:13px;font-weight:700;margin-top:8px}
+.bx-photo-map-placeholder{display:grid;place-items:center;min-height:220px;background:#f4f5f6;border-radius:5px;color:var(--bx-muted);font-size:13px}
+@media(max-width:1100px){.bx-photo-related-skeleton{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+ .bx-ad--photo .bx-photo-sidebar-stack{position:static}
+ .bx-ad--photo .bx-ad-photo-proposal-row{margin:16px 0}
+ .bx-ad--photo .bx-ad-photo-proposal-row .bx-ad-proposal-foot .bx-btn{min-width:0}
+}
+@media(max-width:760px){.bx-photo-related-skeleton{grid-template-columns:repeat(2,minmax(0,1fr))}.bx-ad--photo .bx-ad-photo-proposal-row{contain-intrinsic-size:auto 520px}}

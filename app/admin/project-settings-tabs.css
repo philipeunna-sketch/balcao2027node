@@ -1,0 +1,10 @@
+.project-settings { min-width: 0; display: grid; gap: 16px; }
+.project-settings-tabs { display: flex; gap: 4px; flex-wrap: wrap; padding: 6px; border: 1px solid #e7e8ea; border-radius: 6px; background: #fff; }
+.project-settings-tabs button { flex: 0 1 auto; border: 1px solid transparent; background: transparent; color: #343943; font: inherit; font-size: 13px; font-weight: 600; padding: 10px 13px; border-radius: 4px; cursor: pointer; text-align: center; }
+.project-settings-tabs button:hover { background: #f4f5f6; color: #111; }
+.project-settings-tabs button[aria-selected="true"] { background: #171717; color: white; border-color: #171717; box-shadow: inset 0 -2px 0 #e31b23; }
+.project-settings-tabs button:focus-visible { outline: 2px solid #e31b23; outline-offset: 2px; }
+.project-settings-panel { display: grid; align-content: start; gap: 16px; min-width: 0; }
+.project-settings-panel[hidden] { display: none !important; }
+.project-settings-panel > .admin-two-columns { align-items: start; margin-top: 0; }
+@media (max-width: 600px) { .project-settings-tabs { flex-wrap: nowrap; overflow-x: auto; } .project-settings-tabs button { flex: 0 0 auto; } }

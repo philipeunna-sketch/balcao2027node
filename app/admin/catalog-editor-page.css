@@ -1,0 +1,14 @@
+/* Consistent dedicated CRUD pages; scoped to the content workspace. */
+.catalog-editor-page{scroll-margin-top:16px}
+.catalog-editor-page .catalog-editor-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.catalog-editor-page .catalog-editor-single{grid-template-columns:minmax(0,1fr)}
+.catalog-editor-page .bp-editor-card fieldset{min-width:0;border:0;padding:0;margin:0}
+.catalog-editor-page .catalog-editor-check{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:650;color:#344054;min-height:30px}
+.catalog-editor-page .catalog-editor-check input{width:16px;height:16px;accent-color:var(--ds-brand,#d71920);flex:none}
+.catalog-editor-page .catalog-editor-check small{display:block;margin-top:3px;font-weight:400;color:#667085}
+.catalog-editor-page .catalog-editor-cover{width:100%;max-height:220px;object-fit:contain;background:#f9fafb;border-radius:5px}
+@media(max-width:680px){.catalog-editor-page .catalog-editor-actions{width:100%}.catalog-editor-page .catalog-editor-actions button{flex:1;min-width:0}}
+.catalog-editor-page .bp-editor-card dl.bp-editor-summary{margin:0;display:grid;gap:12px}
+.catalog-editor-page .bp-editor-card dl.bp-editor-summary>div{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.catalog-editor-page .bp-editor-card dl.bp-editor-summary dt{color:#667085}
+.catalog-editor-page .bp-editor-card dl.bp-editor-summary dd{margin:0;font-weight:650;text-align:right;overflow-wrap:anywhere}

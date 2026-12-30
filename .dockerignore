@@ -1,0 +1,10 @@
+.git
+node_modules
+.next
+dist
+.sites-runtime
+.data
+.env*
+!.env.example
+*.zip
+*.tar.gz

@@ -1,0 +1,9 @@
+import {NextResponse} from 'next/server';
+import {adminAccess} from '../../../../lib/seo-admin';
+import {readEmailTemplates,saveEmailTemplate} from '../../../../db/transactional-email';
+import {renderEmailTemplate,sampleEmailValues,validateEmailTemplate} from '../../../../lib/transactional-templates';
+import {sendSmtpMessages,readSmtpSettings} from '../../../../db/smtp';
+import {SITE_URL} from '../../../../lib/site-url';
+async function access(r:Request){try{await adminAccess(r);return null;}catch{return NextResponse.json({error:'Acesso não autorizado ou origem inválida.'},{status:403});}}
+export async function GET(r:Request){const denied=await access(r);if(denied)return denied;return NextResponse.json({templates:await readEmailTemplates()},{headers:{'Cache-Control':'no-store'}});}
+export async function POST(r:Request){const denied=await access(r);if(denied)return denied;try{const p=await r.json();const t=validateEmailTemplate(p.template);if(p.action==='preview')return NextResponse.json(renderEmailTemplate(t,sampleEmailValues(SITE_URL)));if(p.action==='test'){const to=String(p.to||'').trim();if(!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]{2,}$/.test(to))throw new Error('Informe um destinatário válido.');const s=await readSmtpSettings();if(s.host!=='smtp-pulse.com')throw new Error('Salve a configuração SendPulse antes do teste.');const message=renderEmailTemplate(t,sampleEmailValues(SITE_URL));try{const result=await sendSmtpMessages([{to,...message}]);if(result.sent!==1)throw new Error('send');}catch{throw new Error('O SMTP não confirmou o envio. Confira credenciais, remetente e conectividade.');}return NextResponse.json({ok:true,message:'Template aceito pelo SMTP com dados de exemplo. Entrega não confirmada.'});}return NextResponse.json({ok:true,template:await saveEmailTemplate(t)});}catch(e){return NextResponse.json({error:e instanceof Error?e.message:'Não foi possível concluir a operação.'},{status:400});}}

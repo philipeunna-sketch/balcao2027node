@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import fs from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import ts from 'typescript';
+let source=fs.readFileSync(new URL('../db/analytics.ts',import.meta.url),'utf8');
+source=source.replace(/^import .*;$/gm,'').replaceAll('await import("cloudflare:workers")','({env:{DB:globalThis.__analyticsTestDb}})');
+source='const SITE_URL="https://jornalbalcao.com.br";const ensureAllListingSlugs=async()=>{};const sourceKeyForSlug=async(segment)=>"listing:"+segment;const legacyListingIdFromSegment=(s)=>s;\n'+source;
+const js=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+const analytics=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+function dbFixture(){
+ const sqlite=new DatabaseSync(':memory:');
+ sqlite.exec(`CREATE TABLE portal_listings(id TEXT,slug TEXT,title TEXT,created_at TEXT,status TEXT,category TEXT,expires_at TEXT);
+ CREATE TABLE portal_store_listings(id TEXT,store_id TEXT,slug TEXT,title TEXT,created_at TEXT,status TEXT);
+ CREATE TABLE portal_virtual_stores(id TEXT,active INTEGER,is_demo INTEGER,plan_started_at TEXT,plan_ends_at TEXT);
+ INSERT INTO portal_listings VALUES('palio','palio','Fiat Palio','2026-01-01','active','Veículos',NULL),('expired','expired','expired','2026-01-01','active','Veículos','2020-01-01'),('pending','pending','pending','2026-01-01','pending','Veículos',NULL);
+ INSERT INTO portal_virtual_stores VALUES('store',1,0,NULL,NULL);
+ INSERT INTO portal_store_listings VALUES('other','store','other','Store car','2026-01-01','active');`);
+ const adapter={prepare(sql){let args=[];const result={bind(...a){args=a;return result;},async all(){return {results:sqlite.prepare(sql).all(...args)};},async first(){return sqlite.prepare(sql).get(...args)||null;},async run(){return sqlite.prepare(sql).run(...args);}};return result;},async batch(statements){sqlite.exec('BEGIN');try{const r=[];for(const stmt of statements)r.push(await stmt.run());sqlite.exec('COMMIT');return r;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
+ globalThis.__analyticsTestDb=adapter;return sqlite;
+}
+test('São Paulo dates, inclusive custom ranges and calendar quarters',()=>{
+ const now=new Date('2026-04-01T02:00:00Z');
+ assert.equal(analytics.analyticsPeriod('today',{},now).start,'2026-03-31');
+ assert.equal(analytics.analyticsPeriod('quarter',{},now).start,'2026-01-01');
+ assert.equal(analytics.analyticsPeriod('yesterday',{},now).until,'2026-03-31T03:00:00.000Z');
+ assert.equal(analytics.analyticsPeriod('custom',{start:'2026-03-01',end:'2026-03-01'},now).until,'2026-03-02T03:00:00.000Z');
+ assert.throws(()=>analytics.analyticsPeriod('custom',{start:'2026-02-30',end:'2026-03-01'},now));
+});
+test('analytics aggregation, filters, series, listing count, consent and dedup',async()=>{
+ const sqlite=dbFixture();await analytics.ensureAnalyticsTables();
+ const date=new Date(Date.now()-1_000).toISOString();
+ sqlite.prepare('INSERT INTO portal_analytics_pageviews VALUES(?,?,?,?,?)').run('old','session-a','/categoria/veiculos?x=private','',date);
+ const visit={sessionId:'session-a',event:'pageview',deviceType:'desktop'};
+ for(const path of ['/categoria/veiculos/carros','/categoria/imoveis','/anuncio/palio','/noticias/news'])await analytics.recordAnalyticsEvent({...visit,path,pageviewId:crypto.randomUUID()});
+ const id=crypto.randomUUID();
+ for(let i=0;i<2;i++)await analytics.recordAnalyticsEvent({...visit,path:'/busca?busca=Palio',searchConsent:true,pageviewId:id});
+ for(let i=0;i<2;i++)await analytics.recordAnalyticsEvent({...visit,path:'/busca?q=Palio',searchConsent:true,pageviewId:crypto.randomUUID()});
+ await analytics.recordAnalyticsEvent({...visit,path:'/busca?q=Palio',searchConsent:false,pageviewId:crypto.randomUUID()});
+ await analytics.recordAnalyticsEvent({...visit,path:'/busca?q=123.456.789-00',searchConsent:true,pageviewId:crypto.randomUUID()});
+ await analytics.recordAnalyticsEvent({...visit,path:'/busca?q=pessoa+privada',searchConsent:true,pageviewId:crypto.randomUUID()});
+ const r=await analytics.getAnalyticsDashboard('today');
+ assert.equal(r.summary.activeListings,2);assert.equal(r.summary.pageviews,11);assert.equal(r.summary.sessions,1);
+ assert.deepEqual(r.popularSearches,[{term:'palio',searches:3}]);assert.equal(r.series.reduce((t,x)=>t+x.pageviews,0),11);
+ assert.ok(r.topPages.every(x=>!x.path.includes('?')));
+ const cat=await analytics.getAnalyticsDashboard('today',{category:'Veículos'});assert.equal(cat.summary.pageviews,2);assert.deepEqual(cat.popularSearches,[]);
+ const exact=await analytics.getAnalyticsDashboard('today',{path:'https://www.jornalbalcao.com.br/anuncio/palio'});assert.equal(exact.summary.pageviews,1);assert.equal(exact.listings[0].pageviews,1);
+ const prefix=await analytics.getAnalyticsDashboard('today',{path:'/categoria',matchType:'prefix'});assert.equal(prefix.summary.pageviews,3);
+ const search=await analytics.getAnalyticsDashboard('today',{path:'palio',matchType:'search'});assert.equal(search.summary.pageviews,1);
+ assert.equal((await analytics.getAnalyticsDashboard('today',{section:'news'})).summary.pageviews,1);
+ assert.equal(sqlite.prepare("SELECT COUNT(*) n FROM portal_analytics_pageviews WHERE path LIKE '%?%'").get().n,1);
+ sqlite.close();delete globalThis.__analyticsTestDb;
+});

@@ -1,0 +1,102 @@
+.achadinhos-shell{width:min(960px,calc(100% - 32px));margin:0 auto;padding:36px 0 56px}
+.achadinhos-heading{padding:24px 0 30px;border-bottom:1px solid #e5e7eb; text-align:center}
+.achadinhos-kicker{display:inline-flex;align-items:center;gap:6px;color:#bd171d;font-size:14px;font-weight:750}
+.achadinhos-heading h1{font-size:clamp(29px,4vw,42px);line-height:1.12;margin:9px 0;color:#1f2631;font-weight:800;letter-spacing:-.035em}
+.achadinhos-heading p{margin:0 auto;max-width:580px;color:#4b5563;font-size:16px;line-height:1.6}
+.achadinhos-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 14px}
+.achadinhos-list-head h2{margin:0;font-size:21px;font-weight:750;color:#1f2631}
+.achadinhos-list-head span{color:#606b78;font-size:14px}
+.achadinhos-list{display:grid;gap:12px}
+.achadinhos-offer{display:grid;grid-template-columns:144px minmax(0,1fr) auto;align-items:center;gap:22px;background:#fff;border:1px solid #dfe3e8;border-radius:5px;padding:15px;text-decoration:none;color:#20242b;transition:border-color .15s,box-shadow .15s}
+.achadinhos-offer:hover,.achadinhos-offer:focus-visible{border-color:#d71920;box-shadow:0 4px 16px #1e293b12}
+.achadinhos-image{width:144px;height:144px;object-fit:contain;background:#fff;border-radius:5px;aspect-ratio:1}
+.achadinhos-info{min-width:0;display:flex;flex-direction:column;gap:6px}
+.achadinhos-merchant{font-size:13px;font-weight:650;color:#5c6573}
+.achadinhos-info h3{margin:0;font-size:19px;line-height:1.3;font-weight:730;overflow-wrap:anywhere}
+.achadinhos-hint{font-size:13px;color:#626d78}
+.achadinhos-price{color:#bc1d23;font-size:23px;line-height:1.2;font-weight:800}
+.achadinhos-cta{background:#d71920;color:#fff;border-radius:5px;font-size:15px;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 19px;font-weight:750;white-space:nowrap}
+.achadinhos-offer:hover .achadinhos-cta{background:#af141a}
+.achadinhos-empty{border:1px dashed #d9dee5;border-radius:5px;text-align:center;padding:44px 16px;background:#fff;color:#566171}
+.achadinhos-empty svg{color:#d71920;margin:auto}.achadinhos-empty h3{margin:12px 0;color:#222b35}.achadinhos-empty p{margin:0}
+.achadinhos-disclosure{font-size:13px;color:#606b78;line-height:1.55;margin:24px 0 0}
+@media(max-width:600px){.achadinhos-shell{width:calc(100% - 24px);padding-top:16px}.achadinhos-heading{padding-top:16px}.achadinhos-list-head h2{font-size:18px}.achadinhos-offer{grid-template-columns:92px minmax(0,1fr);gap:10px 14px;padding:12px}.achadinhos-image{width:92px;height:92px;grid-row:1 / span 2}.achadinhos-info h3{font-size:16px}.achadinhos-price{font-size:20px}.achadinhos-cta{grid-column:2;justify-self:stretch;min-height:42px;padding:0 10px}.achadinhos-hint{font-size:12px}}
+.achadinhos-publisher{display:inline-block;color:#b91c24;font-weight:700;text-decoration:underline;margin-top:12px;font-size:14px}
+.achadinhos-partners{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:20px 0 0}
+.achadinhos-partners a{display:inline-flex;align-items:center;min-height:40px;padding:7px 14px;border:1px solid #dfe3e8;border-radius:5px;background:white;color:#374151;font-size:14px;font-weight:650;text-decoration:none}
+.achadinhos-partners a.selected{background:#d71920;border-color:#d71920;color:white}
+.achadinhos-partners a:not(.selected):hover,.achadinhos-partners a:focus-visible{border-color:#d71920;color:#b91c24}
+.achadinhos-partners a.selected:focus-visible{color:white;outline:2px solid #b91c24;outline-offset:2px}
+.achadinhos-demo{align-self:flex-start;padding:3px 8px;border-radius:5px;background:#fff1db;color:#805010;font-size:12px;font-weight:700}
+.achadinhos-clear{display:inline-block;margin-top:18px;color:#b91c24;font-weight:700;text-decoration:underline}
+.advertiser-deals .achadinhos-list{margin-top:12px}
+.advertiser-deals .achadinhos-disclosure{margin-top:16px}
+@media(max-width:600px){.achadinhos-partners{gap:6px}.achadinhos-partners a{padding:6px 10px;font-size:13px;min-height:36px}}
+
+/* Promoções: full-width catalog, 15/70/15 filters, six tiles per desktop row.
+   The existing advertiser listing keeps its original horizontal layout. */
+.achadinhos-catalog .achadinhos-shell{width:min(var(--ds-content,1384px),calc(100% - 32px));padding:24px 0 52px}
+.achadinhos-catalog .achadinhos-heading{padding:14px 0 22px;text-align:left}.achadinhos-catalog .achadinhos-heading p{margin:0;max-width:800px;font-size:14px}.achadinhos-catalog .achadinhos-heading h1{margin:7px 0;font-size:clamp(27px,3vw,36px)}.achadinhos-catalog .achadinhos-publisher{margin-top:8px}
+.achadinhos-filters{display:grid;grid-template-columns:minmax(0,15fr) minmax(0,70fr) minmax(0,15fr);gap:12px;align-items:end;position:relative;margin:18px 0 0;padding:14px;background:#fff;border:1px solid #e2e5e9;border-radius:5px}
+.achadinhos-filters>label{display:grid;gap:5px;min-width:0;color:#344054;font-weight:700;font-size:12px}
+.achadinhos-filters select,.achadinhos-search-box{width:100%;min-width:0;height:44px;box-sizing:border-box;border:1px solid #cfd5de;border-radius:4px;background:#fff;color:#29313e}
+.achadinhos-filters select{padding:0 8px;font:500 13px/1.4 system-ui,sans-serif}
+.achadinhos-search-box{display:flex;align-items:center;padding:0 0 0 10px;gap:8px}.achadinhos-search-box svg{flex:none;color:#667085}.achadinhos-search-box input{min-width:0;flex:1;border:0;outline:0;background:transparent;padding:0 2px;font-size:14px;height:100%;color:#29313e}.achadinhos-search-box:focus-within,.achadinhos-filters select:focus-visible{outline:2px solid #d71920;outline-offset:1px}
+.achadinhos-search-submit{border:0;align-self:stretch;padding:0 18px;border-radius:0 4px 4px 0;background:#d71920;color:#fff;font-size:13px;font-weight:700;cursor:pointer}.achadinhos-search-submit:hover{background:#b41621}
+.achadinhos-filter-status{position:absolute;right:14px;bottom:-18px;color:#667085;font-size:11px;font-weight:500;z-index:1}
+.achadinhos-catalog .achadinhos-list-head p{margin:4px 0 0;color:#667085;font-size:13px}
+.achadinhos-catalog .achadinhos-list{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.achadinhos-catalog .achadinhos-offer{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:11px;min-width:0;min-height:100%;border-radius:5px;box-sizing:border-box}
+.achadinhos-catalog .achadinhos-image{width:100%;height:auto;aspect-ratio:1;max-height:260px;border-radius:3px}
+.achadinhos-catalog .achadinhos-info{flex:1;gap:6px}
+.achadinhos-catalog .achadinhos-merchant{font-size:11px}.achadinhos-catalog .achadinhos-demo{font-size:10px;padding:2px 5px}.achadinhos-catalog .achadinhos-info h3{font-size:14px;line-height:1.37;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.achadinhos-catalog .achadinhos-hint{font-size:11px;line-height:1.4}.achadinhos-catalog .achadinhos-price{font-size:19px;margin-top:auto}.achadinhos-catalog .achadinhos-cta{min-height:35px;padding:0 6px;font-size:12px;gap:4px;white-space:normal;text-align:center}
+.achadinhos-catalog .achadinhos-cta svg{flex:none;width:14px}
+.achadinhos-pagination{margin:24px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:13px}
+.achadinhos-pagination>a,.achadinhos-pagination>span[aria-disabled],.achadinhos-page-index>a,.achadinhos-page-index>.selected{padding:9px 12px;background:white;border:1px solid #e0e3e8;border-radius:4px;color:#344054;text-decoration:none;font-weight:650;display:inline-flex;align-items:center;justify-content:center;min-height:38px}
+.achadinhos-pagination a:hover,.achadinhos-pagination a:focus-visible{border-color:#d71920;color:#b21c25}.achadinhos-pagination>span[aria-disabled]{color:#98a2b3}.achadinhos-pagination .selected{background:#d71920;border-color:#d71920;color:#fff}.achadinhos-page-index{display:inline-flex;align-items:center;gap:6px}
+/* Dedicated product details */
+.deal-detail-shell{padding-top:18px;padding-bottom:50px}
+.deal-detail-breadcrumb{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:16px;font-size:13px;color:#475467}
+.deal-detail-breadcrumb a{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:#b91c24;font-weight:650}
+.deal-detail-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start;gap:30px;background:#fff;border:1px solid #e0e3e8;border-radius:5px;padding:24px}
+.deal-detail-gallery{min-width:0}.deal-detail-image-stage{position:relative;display:grid;place-items:center;aspect-ratio:1.2;min-height:240px;background:#fff;border:1px solid #edf0f3;border-radius:4px;overflow:hidden}
+.deal-detail-main-image{display:block;width:100%;height:100%;object-fit:contain;min-width:0;max-height:560px}
+.deal-detail-image-stage button{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:40px;background:#fff;border:1px solid #d4d9e1;border-radius:50%;color:#344054;cursor:pointer;box-shadow:0 1px 6px #10182820}
+.deal-detail-image-stage button:hover,.deal-detail-thumbnails button:hover{border-color:#d71920;color:#d71920}
+.deal-detail-gallery-prev{left:8px}.deal-detail-gallery-next{right:8px}.deal-detail-image-count{position:absolute;bottom:10px;right:10px;border-radius:4px;padding:4px 7px;color:#344054;background:#ffffffdc;font-size:12px;border:1px solid #e4e7ec}
+.deal-detail-thumbnails{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.deal-detail-thumbnails button{padding:3px;width:74px;height:74px;border-radius:4px;border:1px solid #d4d9e1;background:#fff;cursor:pointer}.deal-detail-thumbnails button[aria-pressed="true"]{border:2px solid #d71920}.deal-detail-thumbnail{height:100%;width:100%;object-fit:contain}
+.deal-detail-info{display:grid;gap:12px;min-width:0;align-content:start}.deal-detail-info h1{margin:0;color:#182230;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.24;overflow-wrap:anywhere}.deal-detail-merchant{display:flex;align-items:center;gap:6px;margin:0;color:#667085;font-size:14px}.deal-detail-summary{margin:0;color:#344054;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.deal-detail-price-box{border-top:1px solid #e4e7ec;padding-top:20px;margin-top:6px;display:grid;gap:7px}.deal-detail-price-box>small{color:#475467;font-weight:650}.deal-detail-price-box>strong{color:#bc1d23;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.2}.deal-detail-price-box p{color:#667085;font-size:13px;line-height:1.5;margin:0}.deal-detail-price-box .deal-detail-deadline{border-left:3px solid #d0d5dd;padding-left:9px}
+.deal-detail-buy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:49px;background:#d71920;color:white!important;border-radius:5px;font-weight:750;text-decoration:none;padding:10px 16px}.deal-detail-buy:hover{background:#b21820}
+.deal-detail-disclosure{font-size:12px;color:#667085;line-height:1.5;margin:0}
+.deal-detail-description{background:#fff;border:1px solid #e0e3e8;border-radius:5px;margin-top:18px;padding:22px;color:#344054;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.deal-detail-description h2{margin:0 0 9px;color:#182230;font-size:20px}
+@media(max-width:1200px){.achadinhos-catalog .achadinhos-list{grid-template-columns:repeat(4,minmax(0,1fr))}.achadinhos-filters{grid-template-columns:minmax(0,22fr) minmax(0,56fr) minmax(0,22fr)}}
+@media(max-width:850px){.achadinhos-catalog .achadinhos-list{grid-template-columns:repeat(3,minmax(0,1fr))}.deal-detail-card{grid-template-columns:minmax(0,1fr);gap:20px;padding:16px}.deal-detail-image-stage{max-height:460px}}
+@media(max-width:600px){.achadinhos-catalog .achadinhos-shell{width:calc(100% - 24px);padding-top:16px}.achadinhos-filters{grid-template-columns:1fr 1fr;gap:10px;padding:10px}.achadinhos-filters>label:nth-of-type(2){grid-column:1/-1;grid-row:1}.achadinhos-filters>label:nth-of-type(1){grid-row:2}.achadinhos-filters>label:nth-of-type(3){grid-row:2}.achadinhos-catalog .achadinhos-list{grid-template-columns:1fr;gap:10px}.achadinhos-catalog .achadinhos-offer{display:grid;grid-template-columns:100px minmax(0,1fr);gap:7px 10px;padding:10px}.achadinhos-catalog .achadinhos-image{width:100px;height:100px;grid-row:1 / span 2}.achadinhos-catalog .achadinhos-info h3{font-size:15px}.achadinhos-catalog .achadinhos-cta{grid-column:2;min-height:38px}.achadinhos-filter-status{display:none}.achadinhos-pagination>a,.achadinhos-pagination>span[aria-disabled],.achadinhos-page-index>a,.achadinhos-page-index>.selected{padding:7px 9px;font-size:12px}.deal-detail-card{padding:12px}.deal-detail-image-stage{min-height:180px;max-height:330px}.deal-detail-thumbnails button{height:58px;width:58px}.deal-detail-description{padding:14px}}
+
+.deal-editorial-countdown{display:grid;gap:4px;padding:8px 10px;border:1px solid #e5e7eb;border-radius:4px;background:#f9fafb;color:#475467;font-size:13px;line-height:1.4;font-weight:650}.deal-editorial-countdown strong{color:#b91c24;font-variant-numeric:tabular-nums;font-size:17px}.deal-editorial-countdown small{color:#667085;font-size:11px;font-weight:400}.deal-editorial-countdown.compact{padding:5px 6px;font-size:10px;line-height:1.25;gap:3px}.deal-editorial-countdown.compact strong{font-size:14px}.deal-editorial-countdown.ended{color:#667085}
+
+/* A promotion card is one independently clickable destination. */
+.achadinhos-offer-wrap{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;border-radius:5px}
+.achadinhos-offer-wrap>.achadinhos-offer{flex:1;min-height:0}
+.direct-offer-review-card{grid-template-columns:minmax(170px,320px) minmax(0,1fr);align-items:center}
+.direct-offer-review-image{width:100%;height:auto;max-height:300px;aspect-ratio:1;object-fit:contain}
+@media(max-width:600px){.direct-offer-review-card{grid-template-columns:1fr}.direct-offer-review-image{max-height:210px}}
+
+/* Catalog previews are the same five configured local Instagram posts as the home,
+   in their editorial order. Only this strip scrolls on small screens. */
+.achadinhos-catalog .achadinhos-heading{padding:14px 0 16px;border-bottom:0}
+.achadinhos-catalog .achadinhos-publisher{margin-top:5px}
+.achadinhos-instagram{min-width:0;margin:0 0 18px}
+.achadinhos-instagram>header{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.achadinhos-instagram>header h2{font-size:20px;color:#1f2631;font-weight:750;margin:0}
+.achadinhos-instagram>header>a{font-size:13px;font-weight:650;color:#b91c24;text-decoration:none}
+.achadinhos-instagram>header>a:hover{text-decoration:underline}
+.achadinhos-instagram-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;min-width:0}
+.achadinhos-instagram-card{display:flex;flex-direction:column;gap:6px;min-width:0;background:white;border:1px solid #e0e3e8;border-radius:4px;overflow:hidden;color:#232b37;text-decoration:none}
+.achadinhos-instagram-card:hover,.achadinhos-instagram-card:focus-visible{border-color:#d71920}
+.achadinhos-instagram-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 20%;background:#fff}
+.achadinhos-instagram-card span{font-size:12px;line-height:1.35;font-weight:650;padding:0 8px 8px;overflow-wrap:anywhere}
+.achadinhos-price-unknown{color:#bc1d23}
+@media(max-width:650px){.achadinhos-instagram-strip{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(138px,46%);gap:8px;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding-bottom:5px}.achadinhos-instagram-card{scroll-snap-align:start}}
